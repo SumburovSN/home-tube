@@ -10,6 +10,15 @@ export const categories = [
     parentId: null,
   },
 
+  // Сашин
+  {
+    id: 'sashin',
+    title: 'Сашин',
+    icon: '😍',
+    type: 'sashin',
+    parentId: null,
+  },
+
   // =========================
   // МУЛЬТИКИ
   // =========================

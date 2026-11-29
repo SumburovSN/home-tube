@@ -90,6 +90,10 @@ function Sidebar({
     (category) => category.id === 'all',
   );
 
+  const sashinCategory = categories.find(
+    (category) => category.id === 'sashin',
+  );
+
   const topLevelCategories = categories.filter(
     (category) =>
       category.parentId === null &&
@@ -125,6 +129,9 @@ function Sidebar({
       <nav>
         {mainCategory &&
           renderCategory(mainCategory)}
+        
+        {sashinCategory &&
+          renderCategory(sashinCategory)}
 
         {cartoons.length > 0 && (
           <>
