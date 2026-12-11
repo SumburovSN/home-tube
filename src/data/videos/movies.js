@@ -16,6 +16,14 @@ export const movies = [
     thumbnail: '/thumbnails/ali-baba.jpg',
   },
   {
+    title: 'Формула любви',
+    category: 'Комедия',
+    categoryId: 'comedies',
+    duration: '01:26:31',
+    video: '/videos/movies/formula_love.mp4',
+    thumbnail: '/thumbnails/formula_love.jpg',
+  },
+  {
     title: 'Сказ про Федота-стрельца удалого молодца',
     category: 'Кино',
     categoryId: 'kids-movie-fairy-tales',

@@ -129,9 +129,6 @@ function Sidebar({
       <nav>
         {mainCategory &&
           renderCategory(mainCategory)}
-        
-        {sashinCategory &&
-          renderCategory(sashinCategory)}
 
         {cartoons.length > 0 && (
           <>
@@ -192,6 +189,9 @@ function Sidebar({
             )}
           </>
         )}
+
+        {sashinCategory &&
+          renderCategory(sashinCategory)}
 
         {karaoke.length > 0 && (
           <>

@@ -63,9 +63,9 @@ export function getRecommendations(
     ...additionalCandidates,
   ].sort(() => Math.random() - 0.5);
 
-  // 6. Добавляем максимум 10
-  const recommendationAdditional =
-    shuffled.slice(0, 10);
+    // 6. Добавляем максимум из .env (по умолчанию 10, если переменная не задана)
+  const maxRecommendations = Number(import.meta.env.VITE_RECOMMENDATIONS_AMOUNT) || 10;
+  const recommendationAdditional = shuffled.slice(0, maxRecommendations);
 
   return [
     ...recommendations,

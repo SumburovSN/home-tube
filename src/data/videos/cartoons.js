@@ -240,6 +240,12 @@ export const cartoons = [
     thumbnail: '/thumbnails/kapitoshka-return.jpg',
   },
   {
+    title: 'Ночь перед Рождеством',
+    duration: '47:49',
+    video: '/videos/cartoons/christmas_night_cartoon.mp4',
+    thumbnail: '/thumbnails/christmas_night_cartoon.jpg',
+  },
+  {
     title: 'Вера и Анфиса. 1 серия',
     category: 'Сказки',
     categoryId: 'cartoons',

@@ -178,7 +178,13 @@ export const kids_movie_fairy_tales = [
     duration: '01:20:47',
     video: '/videos/movies-kids/cippolino.mp4',
     thumbnail: '/thumbnails/cippolino.jpg',
-  },  
+  },
+  {
+    title: 'Ночь перед Рождеством',
+    duration: '01:06:08',
+    video: '/videos/movies-kids/christmas_night.mp4',
+    thumbnail: '/thumbnails/christmas_night.jpg',
+  },
   {
     title: 'Питер Пэн. 1 серия',
     duration: '01:09:35',
