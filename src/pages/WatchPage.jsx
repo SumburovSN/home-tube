@@ -12,6 +12,7 @@ function WatchPage() {
   const location = useLocation();
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showNextButton, setShowNextButton] = useState(false);
+  const [showFullScreenButton, setShowFullScreenButton] = useState(false);
 
   const playerRef = useRef(null);
   const videoRef = useRef(null);
@@ -43,6 +44,10 @@ function WatchPage() {
     } else {
       await document.exitFullscreen();
     }
+  };
+
+  const handlePlayerDoubleClick = () => {
+    toggleFullscreen();
   };
 
   // Прокручиваем страницу наверх при смене видео
@@ -77,6 +82,9 @@ function WatchPage() {
 
       setIsFullscreen(fullscreen);
       setShowNextButton(false);
+      setShowFullScreenButton(!fullscreen);
+
+      clearTimeout(hideTimeoutRef.current);
     };
 
     document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -90,11 +98,13 @@ function WatchPage() {
     if (!isFullscreen) return;
 
     setShowNextButton(true);
+    setShowFullScreenButton(true);
 
     clearTimeout(hideTimeoutRef.current);
 
     hideTimeoutRef.current = setTimeout(() => {
       setShowNextButton(false);
+      setShowFullScreenButton(false);
     }, 3000);
   };
 
@@ -133,6 +143,7 @@ function WatchPage() {
           className="player"
           ref={playerRef}
           onMouseMove={handlePlayerMouseMove}
+          onDoubleClick={handlePlayerDoubleClick}
         >
           <video
             ref={videoRef}
@@ -149,24 +160,26 @@ function WatchPage() {
               <button
                 className={`next-video-button ${showNextButton ? 'visible' : ''}`}
                 onClick={handleNextVideo}
+                onDoubleClick={(e) => e.stopPropagation()}
                 disabled={recommendations.length === 0}
                 title="Следующее видео"
                 aria-label="Следующее видео"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 5v14l11-7L5 5z" />
-                  <path d="M19 5v14" />
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M10 7.5L17 12l-7 4.5z" />
                 </svg>
               </button>
 
               <button
-                className="fullscreen-button"
+                className={`fullscreen-button ${showFullScreenButton ? 'visible' : ''}`}                
                 onClick={toggleFullscreen}
+                onDoubleClick={(e) => e.stopPropagation()}
                 title="Выйти из полноэкранного режима"
                 aria-label="Выйти из полноэкранного режима"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" />
+                  <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" />                  
                 </svg>
               </button>
             </>
@@ -174,7 +187,8 @@ function WatchPage() {
 
           {!isFullscreen && (
             <button
-              className="fullscreen-button"
+              className="fullscreen-button visible"              
+              onDoubleClick={(e) => e.stopPropagation()}
               onClick={toggleFullscreen}
               title="Полноэкранный режим"
               aria-label="Полноэкранный режим"

@@ -612,6 +612,10 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
 
 .fullscreen-button {
@@ -628,11 +632,9 @@ button {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
 }
 
+.fullscreen-button.visible,
 .next-video-button.visible {
   opacity: 1;
   pointer-events: auto;
@@ -640,8 +642,8 @@ button {
 
 .fullscreen-button svg,
 .next-video-button svg {
-  width: 24px;
-  height: 24px;
+  width: 42px;
+  height: 42px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -650,6 +652,17 @@ button {
 }
 
 .next-video-button svg {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: white;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.next-video-button svg path {
   fill: white;
   stroke: none;
+  transform: translateX(0.5px);
 }
