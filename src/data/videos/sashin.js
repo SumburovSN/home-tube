@@ -184,7 +184,13 @@ export const sashin = [
     duration: '01:08:08',
     video: '/videos/buratino/buratino-2.mp4',
     thumbnail: '/thumbnails/buratino-2.jpg',
-  },  
+  },
+  {
+    title: 'Три орешка для Золушки',
+    duration: '01:22:170',
+    video: '/videos/movies-kids/cinderella-3nuts.mp4',
+    thumbnail: '/thumbnails/cinderella-3nuts.jpg',
+  },
   {
     title: 'Новогодние приключения Маши и Вити',
     duration: '01:06:37',

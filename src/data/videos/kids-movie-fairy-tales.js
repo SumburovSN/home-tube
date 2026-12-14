@@ -72,6 +72,12 @@ export const kids_movie_fairy_tales = [
     thumbnail: '/thumbnails/mama.jpg',
   },
   {
+    title: 'Три орешка для Золушки',
+    duration: '01:22:170',
+    video: '/videos/movies-kids/cinderella-3nuts.mp4',
+    thumbnail: '/thumbnails/cinderella-3nuts.jpg',
+  },
+  {
     title: 'Новогодние приключения Маши и Вити',
     duration: '01:06:37',
     video: '/videos/movies-kids/masha-vitja-adventures.mp4',
