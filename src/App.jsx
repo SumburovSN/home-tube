@@ -8,6 +8,7 @@ import Header from './components/Header';
 
 import HomePage from './pages/HomePage';
 import WatchPage from './pages/WatchPage';
+import PlaylistPage from './pages/PlaylistPage';
 
 function App() {
   return (
@@ -28,6 +29,11 @@ function App() {
             <Route
               path="/watch/:id"
               element={<WatchPage />}
+            />
+
+            <Route
+              path="/playlist"
+              element={<PlaylistPage />}
             />
 
           </Routes>

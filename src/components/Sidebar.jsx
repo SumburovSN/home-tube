@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { categories } from '../data/categories';
 
 function Sidebar({
@@ -14,6 +15,8 @@ function Sidebar({
         category.parentId === parentId,
     );
   };
+
+  const navigate = useNavigate();
 
   const toggleCategory = (categoryId) => {
     setExpandedCategories((current) => {
@@ -88,11 +91,7 @@ function Sidebar({
 
   const mainCategory = categories.find(
     (category) => category.id === 'all',
-  );
-
-  const sashinCategory = categories.find(
-    (category) => category.id === 'sashin',
-  );
+  );  
 
   const topLevelCategories = categories.filter(
     (category) =>
@@ -118,6 +117,10 @@ function Sidebar({
 
   const karaoke = topLevelCategories.filter(
     (category) => category.type === 'karaoke',
+  );
+
+  const sashin = topLevelCategories.filter(
+    (category) => category.id === 'sashin',
   );
 
   const my = topLevelCategories.filter(
@@ -188,12 +191,9 @@ function Sidebar({
               renderCategory(category),
             )}
           </>
-        )}
+        )}        
 
-        {sashinCategory &&
-          renderCategory(sashinCategory)}
-
-        {karaoke.length > 0 && (
+        {my.length > 0 && (
           <>
             <div className="menu-title">
               МОЁ
@@ -204,20 +204,53 @@ function Sidebar({
             )}
           </>
         )}
-
+        
         <div className="menu-title">
-          МОЁ
+          ПЛЕЙЛИСТЫ
         </div>
 
-        {/* <button className="menu-item">
+        {sashin.length > 0 && (
+          <>
+            {sashin.map((category) =>
+              renderCategory(category),
+            )}
+          </>
+        )}
+
+        <button
+          className="menu-item"
+          onClick={() => navigate('/playlist')}
+        >
           <span className="menu-icon">
-            ❤️
+            📋
           </span>
 
           <span className="menu-label">
-            Избранное
+            Мои плейлисты
           </span>
-        </button> */}
+        </button>
+
+        {/* <div className="menu-title">
+          ПЛЕЙЛИСТЫ
+        </div>
+
+        {sashin.length > 0 && (
+          <>
+            {sashin.map((category) =>
+              renderCategory(category),
+            )}
+          </>
+        )}
+
+        <Link to="/playlist" className="menu-item">
+          <span className="menu-icon">
+            📋
+          </span>
+
+          <span className="menu-label">
+            Мои плейлисты
+          </span>
+        </Link> */}
 
         <button className="menu-item">
           <span className="menu-icon">
