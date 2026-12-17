@@ -228,29 +228,7 @@ function Sidebar({
           <span className="menu-label">
             Мои плейлисты
           </span>
-        </button>
-
-        {/* <div className="menu-title">
-          ПЛЕЙЛИСТЫ
-        </div>
-
-        {sashin.length > 0 && (
-          <>
-            {sashin.map((category) =>
-              renderCategory(category),
-            )}
-          </>
-        )}
-
-        <Link to="/playlist" className="menu-item">
-          <span className="menu-icon">
-            📋
-          </span>
-
-          <span className="menu-label">
-            Мои плейлисты
-          </span>
-        </Link> */}
+        </button>        
 
         <button className="menu-item">
           <span className="menu-icon">
