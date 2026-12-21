@@ -34,15 +34,32 @@ export function getCategoryAndDescendants(
   return result;
 }
 
-export function getCategoryIcon(
-  categoryId,
-) {
-  // console.log(categoryId)
-  
+export function getCategoryIcon(categoryId) {
   const category = categories.find(
-    (category) =>
-      category.id === categoryId,
+    (category) => category.id === categoryId
   );
+
+  if (!category) {
+    console.error(
+      'Категория не найдена:',
+      categoryId
+    );
+
+    return '❓';
+  }
 
   return category.icon;
 }
+
+// export function getCategoryIcon(
+//   categoryId,
+// ) {
+//   // console.log(categoryId)
+  
+//   const category = categories.find(
+//     (category) =>
+//       category.id === categoryId,
+//   );
+
+//   return category.icon;
+// }

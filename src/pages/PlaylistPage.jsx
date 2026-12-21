@@ -1,6 +1,5 @@
-
 import { useState, useEffect, useRef } from 'react';
-import { useSearchParams, Link } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 
 import {
   DndContext,
@@ -10,56 +9,40 @@ import {
   useSensors,
   pointerWithin,
   rectIntersection,
-  useDraggable,
-  useDroppable,
+  closestCenter,
 } from '@dnd-kit/core';
 
-import { CSS } from '@dnd-kit/utilities';
+import {arrayMove } from '@dnd-kit/sortable';
+
+// import { CSS } from '@dnd-kit/utilities';
 
 import { videos } from '../data/videos/index';
 import { categories } from '../data/categories';
 import { getCategoryAndDescendants } from '../data/categoryUtils';
 import { filterVideos } from '../data/videoUtils';
 
-import VideoCard from '../components/VideoCard';
+import DraggableVideoCard from '../components/playlist/DraggableVideoCard';
+import PlaylistDropzone from '../components/playlist/PlaylistDropzone';
 import Sidebar from '../components/Sidebar';
 
 const BATCH_SIZE = 30;
 
-
-// Карточка видео, которую можно перетаскивать
-function DraggableVideoCard({ video }) {
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    isDragging,
-  } = useDraggable({
-    id: video.id,
-  });
-
-  const style = {
-    transform: CSS.Translate.toString(transform),
-    opacity: isDragging ? 0.35 : 1,
-  };
-
-  return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      {...listeners}
-      {...attributes}
-      className="draggable-video"
-    >
-      <VideoCard video={video} />
-    </div>
-  );
-}
-
-
 // Определение зоны сброса
 function customCollisionDetection(args) {
+  // Если перемещаем элемент внутри плейлиста,
+  // ищем именно другой элемент, а не всю область плейлиста.
+  if (typeof args.active.id === 'string') {
+    const sortableContainers = args.droppableContainers.filter(
+      (container) => container.id !== 'playlist-dropzone'
+    );
+
+    return closestCenter({
+      ...args,
+      droppableContainers: sortableContainers,
+    });
+  }
+
+  // Для видео из каталога оставляем прежнюю логику.
   const pointerCollisions = pointerWithin(args);
 
   if (pointerCollisions.length > 0) {
@@ -69,82 +52,57 @@ function customCollisionDetection(args) {
   return rectIntersection(args);
 }
 
-
-// Правая область плейлиста
-function PlaylistDropzone({ playlistIds, removeFromPlaylist }) {
-  const { setNodeRef, isOver } = useDroppable({
-    id: 'playlist-dropzone',
-  });
-
-  return (
-    <aside
-      ref={setNodeRef}
-      className={`playlist-aside ${
-        isOver ? 'playlist-aside-over' : ''
-      }`}
-    >
-      <h2>Мой плейлист</h2>
-
-      {playlistIds.length === 0 ? (
-        <div className="playlist-empty">
-          <div>📋</div>
-          <p>
-            Перетащите сюда видео из каталога,
-            чтобы создать плейлист.
-          </p>
-        </div>
-      ) : (
-        <div className="playlist-items">
-          {playlistIds.map((videoId, index) => {
-            const video = videos.find(
-              (item) => item.id === videoId
-            );
-
-            if (!video) return null;
-
-            return (
-              <div className="playlist-item" key={videoId}>
-                <span className="playlist-item-number">
-                  {index + 1}.
-                </span>
-
-                <Link
-                  to={`/watch/${video.id}`}
-                  className="playlist-item-link"
-                >
-                  <img src={video.thumbnail} alt="" />
-                  <span>{video.title}</span>
-                </Link>
-
-                <button
-                  className="playlist-remove"
-                  onClick={() => removeFromPlaylist(videoId)}
-                  title="Удалить из плейлиста"
-                >
-                  ×
-                </button>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </aside>
-  );
-}
-
-
 // Основная страница создания плейлиста
 function PlaylistPage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
 
-  const [playlistIds, setPlaylistIds] = useState([]);
+  const [playlistVideos, setPlaylistVideos] = useState([]);  
   const [activeVideo, setActiveVideo] = useState(null);
+
+  const [playlistName, setPlaylistName] = useState('');
+
+  const [savedPlaylists, setSavedPlaylists] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem('hometube-playlists')
+      ) || [];
+    } catch {
+      return [];
+    }
+  }); 
 
   const loadMoreTriggerRef = useRef(null);
 
-  const [searchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();  
   const searchQuery = searchParams.get('search') || '';
+  const editPlaylistId = searchParams.get('edit');
+
+   // Загрузка плейлиста для редактирования
+  useEffect(() => {
+    if (!editPlaylistId) {
+      setPlaylistVideos([]);
+      setPlaylistName('');
+      return;
+    }
+
+    try {
+      const playlists = JSON.parse(
+        localStorage.getItem('hometube-playlists')
+      ) || [];
+
+      const playlist = playlists.find(
+        (item) => item.id === editPlaylistId
+      );
+
+      if (playlist) {
+        setPlaylistVideos(playlist.videos || []);
+        setPlaylistName(playlist.name || '');
+      }
+    } catch (error) {
+      console.error('Ошибка загрузки плейлиста:', error);
+    }
+  }, [editPlaylistId]);
 
   // Настройка перетаскивания мышью
   const sensors = useSensors(
@@ -217,24 +175,120 @@ function PlaylistPage() {
   function handleDragEnd(event) {
     const { active, over } = event;
 
-    if (over?.id === 'playlist-dropzone') {
-      setPlaylistIds((prevIds) => {
-        if (prevIds.includes(active.id)) {
-          return prevIds;
-        }
+    if (!over) {
+      setActiveVideo(null);
+      return;
+    }
 
-        return [...prevIds, active.id];
-      });
+    // Проверяем, перетаскиваем ли мы видео,
+    // которое уже находится в плейлисте
+    const isPlaylistVideo = playlistVideos.some(
+      (item) => item.video === active.id
+    );
+
+    if (isPlaylistVideo) {
+      // Перемещение внутри плейлиста
+      const oldIndex = playlistVideos.findIndex(
+        (item) => item.video === active.id
+      );
+
+      const newIndex = playlistVideos.findIndex(
+        (item) => item.video === over.id
+      );
+
+      if (newIndex !== -1 && oldIndex !== newIndex) {
+        setPlaylistVideos((prevVideos) =>
+          arrayMove(prevVideos, oldIndex, newIndex)
+        );
+      }
+    } else {
+      // Добавление видео из каталога
+      const video = videos.find(
+        (item) => item.id === active.id
+      );
+
+      const isPlaylistDropzone =
+        over.id === 'playlist-dropzone' ||
+        playlistVideos.some((item) => item.video === over.id);
+
+      if (video && isPlaylistDropzone) {
+        setPlaylistVideos((prevVideos) => {
+          if (prevVideos.some(
+            (item) => item.video === video.video
+          )) {
+            return prevVideos;
+          }
+
+          return [...prevVideos, video];
+        });
+      }
     }
 
     setActiveVideo(null);
   }
 
   // Удаление видео из плейлиста
-  function removeFromPlaylist(videoId) {
-    setPlaylistIds((prevIds) =>
-      prevIds.filter((id) => id !== videoId)
+  function removeFromPlaylist(videoPath) {
+    setPlaylistVideos((prevVideos) =>
+      prevVideos.filter((item) => item.video !== videoPath)
     );
+  }
+
+  // Сохранение плейлиста
+  function savePlaylist() {
+    const name = playlistName.trim();
+
+    if (!name || playlistVideos.length === 0) {
+      return;
+    }
+
+    let updatedPlaylists;
+
+    if (editPlaylistId) {
+      // Обновляем существующий плейлист
+      updatedPlaylists = savedPlaylists.map((item) =>
+        item.id === editPlaylistId
+          ? {
+              ...item,
+              name,
+              videos: [...playlistVideos],
+            }
+          : item
+      );
+    } else {
+      // Создаём новый плейлист
+      updatedPlaylists = [
+        ...savedPlaylists,
+        {
+          id: Date.now().toString(),
+          name,
+          videos: [...playlistVideos],
+        },
+      ];
+    }
+
+    setSavedPlaylists(updatedPlaylists);
+
+    localStorage.setItem(
+      'hometube-playlists',
+      JSON.stringify(updatedPlaylists)
+    );
+
+    // Уведомляем Sidebar об изменении плейлистов
+    window.dispatchEvent(
+      new Event('hometube-playlists-updated')
+    );
+
+    // Очищаем название только при создании нового плейлиста
+    if (!editPlaylistId) {
+      setPlaylistName('');
+    }
+  }
+
+  // Загрузка сохранённого плейлиста
+  function loadPlaylist(playlist) {
+    setPlaylistVideos(playlist.videos);
+    setPlaylistName(playlist.name);
   }
 
   return (
@@ -296,10 +350,14 @@ function PlaylistPage() {
 
           {/* Правая область плейлиста */}
           <PlaylistDropzone
-            playlistIds={playlistIds}
+            playlistVideos={playlistVideos}
             removeFromPlaylist={removeFromPlaylist}
+            playlistName={playlistName}
+            setPlaylistName={setPlaylistName}
+            savePlaylist={savePlaylist}
+            savedPlaylists={savedPlaylists}
+            loadPlaylist={loadPlaylist}
           />
-
         </div>
 
         {/* Визуальное отображение перетаскиваемого видео */}

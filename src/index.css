@@ -125,8 +125,7 @@ button {
 .menu-item {
   display: flex;
   align-items: center;
-  width: 100%;
-  box-sizing: border-box;
+  width: 100%;  
   padding: 10px 12px;
   border: none;
   background: transparent;
@@ -292,6 +291,16 @@ button {
   .sidebar .menu-item {
     justify-content: center;
     padding: 0;
+    font-size: 0;
+  }
+
+  .sidebar .menu-item span {
+    font-size: 20px;
+  }
+
+  /* .sidebar .menu-item {
+    justify-content: center;
+    padding: 0;
   }
 
   .sidebar .menu-item {
@@ -300,7 +309,7 @@ button {
 
   .sidebar .menu-item span {
     font-size: 20px;
-  }
+  } */
 
   .menu-title {
     display: none;
@@ -339,24 +348,11 @@ button {
     minmax(0, 1fr)
     360px;
   gap: 24px;
+  min-width: 0;
 }
 
 .watch-main {
   min-width: 0;
-}
-
-.player {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.player video {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 .watch-main h1 {
@@ -392,11 +388,19 @@ button {
   background: #272727;
 }
 
+.recommendation-thumbnail img,
 .recommendation-thumbnail video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+
+/* .recommendation-thumbnail video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+} */
 
 .recommendation-thumbnail span {
   position: absolute;
@@ -439,6 +443,7 @@ button {
 
 @media (max-width: 700px) {
   .watch-page {
+    min-width: 0;
     margin-left: 72px;
     padding: 20px;
   }
@@ -447,6 +452,17 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+/* @media (max-width: 700px) {
+  .watch-page {
+    margin-left: 72px;
+    padding: 20px;
+  }
+
+  .recommendations {
+    grid-template-columns: 1fr;
+  }
+} */
 
 .empty-state {
   min-height: 300px;
@@ -475,12 +491,18 @@ button {
 }
 
 .player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
   position: relative;
 }
 
 .player video {
-  display: block;
   width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .player:fullscreen {
@@ -498,8 +520,216 @@ button {
   object-fit: contain;
 }
 
-.fullscreen-button,
-.next-video-button {
+
+/* Контейнер полноэкранной навигации */
+.fullscreen-navigation {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 30px;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.fullscreen-navigation.visible {
+  opacity: 1;
+  pointer-events: none;
+}
+
+.fullscreen-navigation-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fullscreen-thumbnail {
+  width: clamp(110px, 13vw, 190px);
+  padding: 6px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  color: white;
+  background: rgba(0, 0, 0, 0.75);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.fullscreen-thumbnail:hover {
+  transform: scale(1.06);
+  border-color: white;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.fullscreen-thumbnail img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.fullscreen-thumbnail span {
+  width: 100%;
+  overflow: hidden;
+
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Десктоп */
+@media (min-width: 1024px) {
+  .fullscreen-thumbnail {
+    width: clamp(220px, 26vw, 380px);
+  }
+
+  .fullscreen-navigation-column {
+    gap: 20px;
+  }
+
+  .fullscreen-thumbnail span {
+    font-size: 16px;
+  }
+}
+
+/* .fullscreen-navigation {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px 30px;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.fullscreen-navigation.visible {
+  opacity: 1;
+} */
+
+/* Колонки миниатюр */
+/* .fullscreen-navigation-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+} */
+
+/* Отдельная миниатюра */
+/* .fullscreen-thumbnail {
+  width: clamp(110px, 13vw, 190px);
+  padding: 6px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  color: white;
+  background: rgba(0, 0, 0, 0.75);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.fullscreen-thumbnail:hover {
+  transform: scale(1.06);
+  border-color: white;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.fullscreen-thumbnail img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.fullscreen-thumbnail span {
+  width: 100%;
+  overflow: hidden;
+
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+} */
+
+.fullscreen-button {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 5px;
+
+  color: white;
+  background: rgba(0, 0, 0, 0.65);
+
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.fullscreen-button.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.fullscreen-button svg {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* .fullscreen-button {
   position: absolute;
   z-index: 10;
   border: none;
@@ -522,22 +752,12 @@ button {
   border-radius: 5px;
 }
 
-.next-video-button {
-  right: 80px;
-  bottom: 170px;
-  width: 100px;
-  height: 100px;
-  border-radius: 50%;
-}
-
-.fullscreen-button.visible,
-.next-video-button.visible {
+.fullscreen-button.visible {
   opacity: 1;
   pointer-events: auto;
 }
 
-.fullscreen-button svg,
-.next-video-button svg {
+.fullscreen-button svg {
   width: 84px;
   height: 84px;
   fill: none;
@@ -545,23 +765,10 @@ button {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.next-video-button svg {  
-  stroke: white;
-  stroke-width: 1.5;  
-}
-
-.next-video-button svg path {
-  fill: white;
-  stroke: none;
-  transform: translateX(0.5px);
-}
+} */
 
 /* Playlist Page */
-
-.playlist-page {
-  box-sizing: border-box;
+.playlist-page {  
   width: calc(100% - 220px);
   margin-left: 220px;
   padding: 32px;
@@ -573,24 +780,6 @@ button {
 
 .playlist-content {
   min-width: 0;
-}
-
-.playlist-aside {
-  position: sticky;
-  top: 84px;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  max-height: calc(100vh - 96px);
-  padding: 20px;
-  background: #181818;
-  border-radius: 12px;
-  overflow-y: auto;
-}
-
-.playlist-aside h2 {
-  margin: 0 0 20px;
-  font-size: 18px;
 }
 
 .playlist-empty {
@@ -639,8 +828,52 @@ button {
   }
 }
 
+/* Строка плейлиста в боковом меню */
+
+.playlist-menu-item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.playlist-menu-link {
+  flex: 1;
+  min-width: 0;
+}
+
+.playlist-menu-link .menu-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlist-edit-button {
+  flex-shrink: 0;
+  width: 32px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: #888;
+  font-size: 19px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.playlist-menu-item:hover .playlist-edit-button {
+  opacity: 1;
+}
+
+.playlist-edit-button:hover {
+  color: #3ea6ff;
+}
+
+.playlist-new-button {
+  color: #3ea6ff;
+}
 
 /* Drag and Drop */
+/* Перетаскивание видео из каталога */
 
 .draggable-video {
   min-width: 0;
@@ -651,15 +884,58 @@ button {
   cursor: grabbing;
 }
 
+/* Область плейлиста */
+
 .playlist-aside {
-  transition: background-color 0.2s, border-color 0.2s;
+  position: sticky;
+  top: 84px;
+
+  width: 100%;
+  min-width: 0;
+  max-height: calc(100vh - 96px);
+
+  padding: 20px;
+
+  background: #181818;
   border: 2px solid transparent;
+  border-radius: 12px;
+
+  overflow-y: auto;
+
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
 }
+
+/* .playlist-aside {
+  position: sticky;
+  top: 84px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  max-height: calc(100vh - 96px);
+  padding: 20px;
+  background: #181818;
+  border-radius: 12px;
+  overflow-y: auto;
+} */
+
+.playlist-aside h2 {
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+
+/* .playlist-aside {
+  border: 2px solid transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+} */
 
 .playlist-aside-over {
   background: #252525;
   border-color: #3ea6ff;
 }
+
+/* Визуальное представление перетаскиваемого элемента */
 
 .playlist-drag-overlay {
   max-width: 280px;
@@ -672,6 +948,8 @@ button {
   box-shadow: 0 8px 24px #0008;
   pointer-events: none;
 }
+
+/* Список видео */
 
 .playlist-items {
   display: flex;
@@ -688,11 +966,7 @@ button {
   border-bottom: 1px solid #333;
 }
 
-.playlist-item-number {
-  flex-shrink: 0;
-  color: #888;
-  font-size: 13px;
-}
+/* Ссылка на видео */
 
 .playlist-item-link {
   display: flex;
@@ -712,21 +986,35 @@ button {
   flex-shrink: 0;
 }
 
-.playlist-item-link span {
-  font-size: 13px;
-  line-height: 1.4;
-  overflow: hidden;
-  display: -webkit-box;
-  line-clamp: 2;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
 .playlist-item-link:hover {
   color: #3ea6ff;
 }
 
-.playlist-remove {
+.playlist-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.playlist-item-title {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.playlist-item-duration {
+  color: #888;
+  font-size: 12px;
+}
+
+/* Кнопка удаления видео */
+
+.playlist-remove-button {
   flex-shrink: 0;
   width: 28px;
   height: 28px;
@@ -737,9 +1025,127 @@ button {
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.playlist-remove:hover {
+.playlist-remove-button:hover {
   background: #383838;
   color: white;
 }
+
+/* Ручка изменения порядка видео */
+
+.playlist-drag-handle {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #888;
+  font-size: 20px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.playlist-drag-handle:hover {
+  color: white;
+}
+
+.playlist-drag-handle:active {
+  cursor: grabbing;
+}
+
+/* Форма сохранения плейлиста */
+
+.playlist-save-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+
+.playlist-save-form input {
+  width: 100%;  
+  padding: 10px 12px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+  font-size: 14px;
+}
+
+.playlist-save-form input:focus {
+  outline: none;
+  border-color: #777;
+}
+
+.playlist-save-form button {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #3b82f6;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.playlist-save-form button:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.playlist-save-form button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Сохранённые плейлисты */
+
+.saved-playlists {
+  margin: 20px 0;
+  padding-top: 16px;
+  border-top: 1px solid #333;
+}
+
+.saved-playlists h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.saved-playlists-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.saved-playlist-button {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 5px;
+  background: #333;
+  color: white;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.saved-playlist-button:hover {
+  background: #444;
+}
+
+/* Увеличиваем миниатюры на десктопе */
+/* @media (min-width: 1024px) {
+  .fullscreen-thumbnail {
+    width: clamp(220px, 26vw, 380px);
+  }
+
+  .fullscreen-navigation-column {
+    gap: 20px;
+  }
+
+  .fullscreen-thumbnail span {
+    font-size: 16px;
+  }
+} */

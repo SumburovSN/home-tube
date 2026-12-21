@@ -8,16 +8,7 @@ export const categories = [
     icon: '🏠',
     type: 'main',
     parentId: null,
-  },
-
-  // Сашин
-  {
-    id: 'sashin',
-    title: 'Сашин',
-    icon: '😍',
-    type: 'sashin',
-    parentId: null,
-  },
+  },  
 
   // =========================
   // МУЛЬТИКИ
@@ -123,6 +114,13 @@ export const categories = [
     id: 'masha-and-bear',
     title: 'Маша и Медведь',
     icon: '👧',
+    type: 'cartoon',
+    parentId: 'cartoons',
+  },  
+  {
+    id: 'sashin',
+    title: 'Сашин',
+    icon: '😍',
     type: 'cartoon',
     parentId: 'cartoons',
   },

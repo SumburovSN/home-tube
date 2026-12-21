@@ -73,16 +73,18 @@ export function getRecommendations(
   ];
 }
 
-export function getNextVideo(
-  video,
-  recommendations,
-) {  
+export function getNextVideo(video, recommendations) {
+  if (!recommendations?.length) return null;
 
-  const currentIndex = recommendations.findIndex((item) => item.id === video.id);
+  const currentIndex = recommendations.findIndex(
+    (item) => item.id === video.id
+  );
+
+  if (currentIndex === -1) return null;
+
   const nextVideoId = (currentIndex + 1) % recommendations.length;
-  const nextVideo = recommendations.at(nextVideoId);
 
-  return nextVideo;
+  return recommendations[nextVideoId];
 }
 
 export function filterVideos(title, videos,) {
@@ -95,4 +97,35 @@ export function filterVideos(title, videos,) {
   return videos.filter((item) => 
     item?.title?.toLowerCase().includes(searchTitle)
   );
+}
+
+export function getAdjacentVideos(
+  video,
+  sequence,
+  direction,
+  amount = 3,
+) {
+  if (!video || !sequence?.length || sequence.length <= 1) {
+    return [];
+  }
+
+  const currentIndex = sequence.findIndex(
+    (item) => item.id === video.id
+  );
+
+  if (currentIndex === -1) return [];
+
+  const result = [];
+
+  const count = Math.min(amount, sequence.length - 1);
+
+  for (let i = 1; i <= count; i++) {
+    const index =
+      (currentIndex + direction * i + sequence.length) %
+      sequence.length;
+
+    result.push(sequence[index]);
+  }
+
+  return result;
 }
