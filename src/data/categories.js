@@ -119,7 +119,7 @@ export const categories = [
   },  
   {
     id: 'sashin',
-    title: 'Сашин',
+    title: 'Коллекция',
     icon: '😍',
     type: 'cartoon',
     parentId: 'cartoons',
