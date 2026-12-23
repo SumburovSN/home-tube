@@ -2,7 +2,7 @@ import { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { getCategoryIcon } from '../data/categoryUtils';
 
-function VideoCard({ video }) {
+function VideoCard({ video, navigationState }) {
   const videoRef = useRef(null);
   const cardRef = useRef(null); // Реф для отслеживания видимости самой карточки
   const [preview, setPreview] = useState(false);
@@ -56,7 +56,7 @@ function VideoCard({ video }) {
   return (
     // Привязываем cardRef к корневому тегу карточки
     <article ref={cardRef} className="video-card">
-      <Link to={`/watch/${video.id}`} className="video-card-link">
+      <Link to={`/watch/${video.id}`} state={navigationState} className="video-card-link">
         <div
           className="thumbnail"
           onMouseEnter={handleMouseEnter}

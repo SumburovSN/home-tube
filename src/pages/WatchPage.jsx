@@ -272,6 +272,11 @@ function WatchPage() {
           <VideoCard
             key={item.id}
             video={item}
+            navigationState={
+              playlist
+                ? { playlist, playlistName }
+                : { recommendations: activeSequence }
+            }
           />
         ))}
       </aside>
